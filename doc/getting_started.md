@@ -49,7 +49,7 @@ input.held.remove(Facing.right);           // key up
 Between two steps, ask it for the next move:
 
 ```dart
-final move = input.consume(facing); // null when no key is held
+final move = input.consume(facing); // null when there is nothing to do
 if (move != null) {
   facing = move.direction;
   if (!move.turnOnly) {
@@ -58,8 +58,8 @@ if (move != null) {
 }
 ```
 
-After a `turnOnly` move, wait for `input.turnDelay` seconds before the next one. Otherwise the hero
-steps right away.
+Call `input.advance(seconds)` on every frame. After a `turnOnly` move, `consume` returns `null` for a
+moment, to leave the player time to release the key.
 
 During a step, `advanceStep` moves the progress from 0 to 1. It returns the time left once the hero
 arrives, so that consecutive steps stay smooth. `_walk` and `_startStep` in `world.dart` put this
@@ -139,7 +139,7 @@ drawing anything.
 ## Next steps
 
 - Replace the shapes with sprites, using [walk cycles](actors.md).
-- Add other characters and [cutscenes](dialogue.md).
+- Add other characters and [cutscenes](cinematics.md).
 - Light the scene with [day and night](rendering.md).
 - Start a [battle](battles.md).
 - [Save the game](game_state.md).

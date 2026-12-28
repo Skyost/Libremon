@@ -12,6 +12,7 @@ class DirectionBuffer<D extends Object> {
   /// A short press waiting to be used.
   D? buffered;
   double _remaining = 0;
+  bool _turned = false;
 
   /// Records a press of [direction] while the character faces [facing].
   void press(D direction, {required D facing}) {
@@ -20,6 +21,7 @@ class DirectionBuffer<D extends Object> {
       ..add(direction);
     buffered = direction;
     _remaining = direction == facing ? 0 : turnDelay;
+    _turned = false;
   }
 
   /// Forgets every press.
@@ -27,6 +29,7 @@ class DirectionBuffer<D extends Object> {
     held.clear();
     buffered = null;
     _remaining = 0;
+    _turned = false;
   }
 
   /// Report expiry exactly once, including when a step is still animating.
@@ -38,14 +41,19 @@ class DirectionBuffer<D extends Object> {
     return _remaining == 0;
   }
 
-  /// The next move, and whether it only turns to face it.
+  /// The next move, and whether it only turns to face it. After a turn, returns null until
+  /// [turnDelay] has passed since the press, so it is safe to call on every frame.
   ({D direction, bool turnOnly})? consume(D facing) {
     final D? direction = held.lastOrNull ?? buffered;
     if (direction == null) {
       return null;
     }
+    if (_turned && _remaining > 0 && direction == facing) {
+      return null;
+    }
     buffered = null;
     final bool turn = direction != facing && (_remaining > 0 || held.isEmpty);
+    _turned = turn;
     if (!turn) {
       _remaining = 0;
     }

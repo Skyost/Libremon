@@ -21,6 +21,31 @@ void main() {
     expect(buffer.consume(1), isNull);
   });
 
+  test('A turn waits for its delay before the first step, even when read on every frame', () {
+    final buffer = DirectionBuffer<int>()..press(2, facing: 1);
+    expect(buffer.consume(1), (direction: 2, turnOnly: true));
+    expect(buffer.consume(2), isNull);
+    buffer.advance(.05);
+    expect(buffer.consume(2), isNull);
+    expect(buffer.advance(.06), isTrue);
+    expect(buffer.consume(2), (direction: 2, turnOnly: false));
+  });
+
+  test('A second press or another held key does not wait for the turn', () {
+    final buffer = DirectionBuffer<int>()..press(2, facing: 1);
+    buffer.consume(1);
+    buffer.held.remove(2);
+    expect(buffer.consume(2), isNull);
+    buffer.press(2, facing: 2);
+    expect(buffer.consume(2), (direction: 2, turnOnly: false));
+    buffer
+      ..clear()
+      ..press(1, facing: 1)
+      ..press(2, facing: 1)
+      ..held.remove(2);
+    expect(buffer.consume(1), (direction: 1, turnOnly: false));
+  });
+
   test('A rejected import keeps the last valid save and never writes', () {
     final writes = <String>[];
     const codec = SaveCodec(2);

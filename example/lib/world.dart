@@ -84,7 +84,6 @@ class World extends ChangeNotifier {
 
   Cell _previous = const Cell(5, 5);
   double _progress = 1;
-  double _turning = 0;
 
   /// The position of the hero in cells, between two cells during a step.
   Point<double> get heroPosition => Point(
@@ -122,7 +121,6 @@ class World extends ChangeNotifier {
   }
 
   void _walk(double seconds) {
-    _turning = max(0, _turning - seconds);
     double left = seconds;
     while (left > 0) {
       if (_progress == 1 && !_startStep()) {
@@ -135,7 +133,7 @@ class World extends ChangeNotifier {
   }
 
   bool _startStep() {
-    if (talking || _turning > 0) {
+    if (talking) {
       return false;
     }
     final ({Facing direction, bool turnOnly})? move = input.consume(facing);
@@ -144,8 +142,6 @@ class World extends ChangeNotifier {
     }
     facing = move.direction;
     if (move.turnOnly) {
-      // Leaves the player time to release the key before the first step.
-      _turning = input.turnDelay;
       return false;
     }
     final Cell? destination = collision.destination(hero, facing);

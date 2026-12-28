@@ -16,7 +16,7 @@ void main() {
     final world = World();
     addTearDown(world.dispose);
     world.input.press(Facing.right, facing: world.facing);
-    run(world, .05);
+    run(world, .08);
     world.input.held.remove(Facing.right);
     run(world, 1);
     expect(world.facing, Facing.right);

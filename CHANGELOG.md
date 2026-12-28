@@ -1,5 +1,8 @@
 ## Unreleased
 
+- `DirectionBuffer.consume` now waits for the turn delay before the first step after a turn. Games
+  that call it on every frame no longer need their own timer.
+
 - Removed the Flame dependency. Apply a camera pose to a logical canvas with
   `rig.pose.applyTo(canvas, size)`. The host now loads, advances and disposes
   `LightingPass` and passes its scene callback to `render` with the view density.
