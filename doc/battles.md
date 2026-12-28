@@ -1,6 +1,6 @@
 # Battles
 
-libremon does not define creatures, techniques or damage formulas. It provides the machinery
+Libremon does not define creatures, techniques or damage formulas. It provides the machinery
 that keeps a battle deterministic, explainable and replayable.
 
 ## Reaction engine

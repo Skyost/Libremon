@@ -2,7 +2,7 @@ import 'dart:ui';
 
 import 'package:libremon/src/rendering/uniforms.dart';
 
-/// Asset key of the bloom shader shipped with libremon.
+/// Asset key of the bloom shader shipped with Libremon.
 const bloomShader = 'packages/libremon/shaders/post_processing/bloom.frag';
 
 /// Loads fragment programs once and keeps a single shader instance per pass.

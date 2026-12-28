@@ -9,7 +9,7 @@ a guide. It takes three files:
 | [`world_painter.dart`](../example/lib/world_painter.dart) | The drawing |
 | [`main.dart`](../example/lib/main.dart) | The clock, the keyboard and the dialogue box |
 
-libremon never runs your game loop. You own the state, call `tick` on the parts you use and draw the
+Libremon never runs your game loop. You own the state, call `tick` on the parts you use and draw the
 result. The snippets below are shortened, and the files hold the complete code.
 
 ## 1. Draw a map with text

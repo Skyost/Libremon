@@ -7,7 +7,7 @@ import 'package:libremon/src/field/grid.dart';
 import 'package:libremon/src/tools/map_audit.dart';
 import 'package:tiled/tiled.dart';
 
-/// Reads a [TiledMap] made with the Tiled editor into libremon's field.
+/// Reads a [TiledMap] made with the Tiled editor into Libremon's field.
 ///
 /// Conventions, all optional:
 /// - A tile with a `surface` property (`floor`, `wall`, `water`, `ice` or

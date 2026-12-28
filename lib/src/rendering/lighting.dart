@@ -10,7 +10,7 @@ import 'package:libremon/src/rendering/surface_maps.dart';
 import 'package:libremon/src/rendering/uniforms.dart';
 import 'package:libremon/src/time/ambience.dart';
 
-/// Asset key of the lighting shader shipped with libremon.
+/// Asset key of the lighting shader shipped with Libremon.
 const lightingShader = 'packages/libremon/shaders/post_processing/lighting.frag';
 
 /// Ambient effects tied to a kind of place.

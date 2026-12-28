@@ -1,10 +1,10 @@
-# libremon
+# Libremon
 
 A Flutter toolkit for grid-based RPGs and creature-collecting games.
 
 ![A hero talking to a guide next to a lake](doc/screenshot.png)
 
-You bring the maps, creatures, texts and art. libremon handles movement, collisions, dialogue,
+You bring the maps, creatures, texts and art. Libremon handles movement, collisions, dialogue,
 battles, saves, lighting and more. Use the parts you need: it is a set of classes, not a framework
 that takes over your app.
 
@@ -22,7 +22,7 @@ Walk with the arrow keys and press space to talk.
 
 ## Install
 
-libremon is not on pub.dev yet. Add it to your `pubspec.yaml` from GitHub:
+Libremon is not on pub.dev yet. Add it to your `pubspec.yaml` from GitHub:
 
 ```yaml
 dependencies:
@@ -72,5 +72,5 @@ The [documentation](doc/README.md) lists every guide, and the [API overview](doc
 
 ## License
 
-libremon is released under the [GNU General Public License v3.0](LICENSE). If you distribute a game
+Libremon is released under the [GNU General Public License v3.0](LICENSE). If you distribute a game
 that uses it, the GPL applies to that game's code too.

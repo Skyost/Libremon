@@ -5,7 +5,7 @@ import 'package:libremon/src/effects/element_style.dart';
 import 'package:libremon/src/field/grid.dart';
 import 'package:libremon/src/rendering/shader_passes.dart';
 
-/// The fragment shaders shipped with libremon.
+/// The fragment shaders shipped with Libremon.
 enum EffectPass {
   /// Reflections of sprites on water.
   reflection('environment/reflections'),
@@ -70,7 +70,7 @@ enum TransitionMode {
   radiant,
 }
 
-/// Typed access to the libremon shaders. Load once, then draw any number
+/// Typed access to the Libremon shaders. Load once, then draw any number
 /// of effects per frame. All rectangles are in canvas coordinates.
 class EffectShaders {
   /// The helpers for [passes], all by default. Call [load] first.

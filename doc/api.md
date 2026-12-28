@@ -1,7 +1,7 @@
 # API overview
 
 The main classes of every module. Start with the [getting started guide](getting_started.md) if you
-are new to libremon.
+are new to Libremon.
 
 ## Imports
 

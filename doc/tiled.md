@@ -1,6 +1,6 @@
 # Tiled maps
 
-libremon reads maps made with the [Tiled](https://www.mapeditor.org) editor through the
+Libremon reads maps made with the [Tiled](https://www.mapeditor.org) editor through the
 [tiled](https://pub.dev/packages/tiled) package.
 
 ## Loading

@@ -1,4 +1,4 @@
-# libremon documentation
+# Libremon documentation
 
 New here? [Build a small scene step by step](getting_started.md), then pick the guide you need.
 

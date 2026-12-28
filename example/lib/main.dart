@@ -9,7 +9,7 @@ import 'package:libremon_example/world_painter.dart';
 
 void main() => runApp(
   WidgetsApp(
-    title: 'libremon example',
+    title: 'Libremon example',
     color: const Color(0xff24543a),
     debugShowCheckedModeBanner: false,
     builder: (_, _) => const GameView(),

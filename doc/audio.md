@@ -1,6 +1,6 @@
 # Audio
 
-libremon does not depend on an audio plugin. You plug in the player of your choice
+Libremon does not depend on an audio plugin. You plug in the player of your choice
 (audioplayers, just_audio, flutter_soloud, a platform channel…) behind small interfaces.
 
 ## Music

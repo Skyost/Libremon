@@ -1,4 +1,4 @@
-/// Helpers for widget and integration tests of libremon games.
+/// Helpers for widget and integration tests of Libremon games.
 ///
 /// They only depend on Flutter, so they work with flutter_test and
 /// integration_test alike.
