@@ -1,5 +1,7 @@
 # Game state
 
+See also [Creatures and party](creatures.md) and [Items, shops and quests](economy.md).
+
 ## Time
 
 - `GameClock` counts play time while the game is active and gives calendar days.
@@ -14,6 +16,10 @@ final ambience = Ambience(secondsPerHour: 60)..hour = 8;
 // Each frame:
 ambience.advanceWorld(dt, active: !paused, setHour: (h) => ambience.hour = h);
 ```
+
+### Calendar events
+
+`EventSchedule` combines civil `WeeklyWindow` periods with optional absolute opening and expiry instants. Expiry is exclusive. `left` previews the quota. Call `claim` with fresh time after the last prompt. Persist the supplied flags and keep each schedule ID unique. An overnight window charges the opening date.
 
 ## Settings
 
@@ -49,27 +55,6 @@ final slot = SaveSlot(const SaveCodec(3), write: (text) => file.writeAsStringSyn
 slot.commit(state.toJson());
 ```
 
-## Inventory
-
-`InventoryRules` plans purchases, sales and changes of several items at once against stack
-capacities and the wallet limit. `plan` returns a `Receipt` with the new money and stacks, or
-null when the change is impossible, so nothing is applied halfway.
-
-## Progression
-
-```dart
-final next = growth(level: 12, xp: 40, gained: 300, threshold: (level) => level * level * level);
-// next.level, next.xp
-```
-
-`threshold(level)` is the total experience needed to reach a level, so any curve works.
-
-## Encounters
-
-`EncounterSteps` rolls step-based encounters. It waits `grace` steps after entering an area,
-guarantees an encounter after `guidedAfter` eligible steps when you need one, and can favour
-an encounter when the player reverses direction.
-
 ## Input
 
 `DirectionBuffer` keeps the last pressed direction among those held, and turns in place on a
@@ -82,8 +67,18 @@ input.advance(dt);
 final move = input.consume(facing);      // (direction, turnOnly) or null
 ```
 
+Call `advance` and `consume` on every frame. After a turn, `consume` returns null until `turnDelay`
+seconds have passed since the press, then starts walking if the key is still held.
+
 ## Activities
 
 - `TilePuzzle` is a picture cut into a square grid, shuffled and rotated. `select` picks a piece
   up and swaps it, `rotate` turns it, `solved` tells when every piece is home.
 - `sharedRank`, `podiumOrder` and `SeriesRewards` rank the results of contests.
+
+### Timed activities
+
+`ActivitySession` counts optional resources and tracks the deadline. Check `reason` at a safe boundary, such as the end of a battle. The first successful `close` restores the host state once. Keep the saved start time even when the game was closed.
+
+`ReflexWindow.at` accepts input from the cue up to, but excluding, the
+deadline. Empty encounters skip the delay draw.

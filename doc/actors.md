@@ -59,6 +59,11 @@ direction during a half turn.
 Mark the cells of wanderers as occupied in your `FieldCollision`:
 `occupied: (p) => crowd.at(p) != null`.
 
+During a step `Wanderers.at` includes the source and the destination. Check `from`
+to distinguish a reservation from an occupant. Use `onMove` to update the visible
+actor, `onTurn` for facing and `onStop` for a sight check. Return true from
+`onStop` to interrupt the tick when a new scene starts.
+
 ## Line of sight
 
 ```dart
@@ -101,6 +106,10 @@ pass `renderer.cellSize` to both `FollowerTrail` and `EffectShaders.grass`.
 When the leader turns back into the follower's cell, both pass each other on a free side
 lane, or share the lane in a corridor. The logical cells never overlap. Call `reset` after a
 warp.
+
+### Companion reactions
+
+`CompanionReaction.choose` tests predicates in authored order. Each eligible row draws once, including a 100% entry. Supply a seeded generator and a `CompanionContext` for reproducible reactions. The host chooses mood and relationship scales.
 
 ## Emotes
 

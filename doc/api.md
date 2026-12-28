@@ -3,6 +3,27 @@
 The main classes of every module. Start with the [getting started guide](getting_started.md) if you
 are new to libremon.
 
+## Imports
+
+Every library below lives under `package:libremon/`. The Flutter umbrella remains
+[`libremon.dart`](../lib/libremon.dart). The existing test helpers use `testing.dart`.
+
+| Need | Entry points |
+| --- | --- |
+| Rules on the Dart VM | `core.dart` |
+| [Catalogues and campaign simulation](campaigns.md) | `adventure.dart` |
+| Team building and combat | `battle.dart`, `encounters.dart`, `roster.dart`, `progression.dart` |
+| Story and game state | `activities.dart`, `cinematics.dart`, `events.dart`, `quests.dart`, `persistence.dart`, `time.dart` |
+| Transactions and controls | `inventory.dart`, `economy.dart`, `input.dart`, `camera.dart` |
+| Field and presentation in Flutter | `field.dart`, `actors.dart`, `tiled.dart`, `rendering.dart`, `effects.dart`, `dialogue.dart`, `ui.dart`, `audio.dart`, `settings.dart`, `tools.dart` |
+
+`core.dart` includes the data and algorithms from mixed domains, including `FieldMap`,
+`FieldCollision`, `TileMetrics`, `DialogueScript`, `Wanderers` and `MapAudit`. It has no
+Flutter or `dart:ui` imports. The package still declares Flutter dependencies.
+Run `flutter pub get` once before using the pure Dart commands below.
+
+## Main classes
+
 | Area | API |
 | --- | --- |
 | [Ground](field.md#ground-and-footprints) | `GroundLattice` interpolates heights and colours at shared tile vertices. `contourAt` traces edge-connected regions, preserving diagonal gaps. `FootprintGrid` fits and reserves multi-cell objects using the game's support predicate. |
@@ -34,3 +55,23 @@ are new to libremon.
 | Rendering | `LightingPass` is a Flutter canvas post-process for day and night, ten point lights, clouds, materials and relief, contact shadows, depth of field, mist, sun shafts, bloom, grading and biomes. `SurfaceMaps` and `terrainProperties` describe how surfaces react to light. `ShaderPasses` loads and binds your own fragment shaders. `WaterBodies` draws continuous water with foam, `Coastline` and `Shallows` bevelled shores, `RockRelief` cliff strata and cave floors, `GroundDressing` decks, bridges and stairs, `SnowCover`, `Cascade`, `SpriteShadows` casts sun and lamp shadows, `InteriorLight` adds fixtures and shafts. `RectBatch` draws pixel detail in one call and `FrameSlices` spreads baking over frames. Window lighting `ParallaxBackdrop`, `BattleSet` and `BattleFormation` for battle scenery. |
 | Interface | `DialogueBox`, `Gauge`, `PlatePainter`, `FramePainter`, `GameMenu`, `QuantityPicker`, `GameTransition`, `ScreenStack`, `PulsingPrompt`, `LocationBanner` and `AtlasView`. Keyboard, touch and gamepad actions. |
 | Tools | `FrameProbe` reports frame timings and dropped frames. `MapAudit` checks portals, seams and reachability. `FieldInspector` overlays collision, levels, objects and a grid. `ContactSheet` lays out map reviews. [`ReviewAtlas`](review_atlas.md) plans matching seam views for the offline viewer. `ShaderProbe` renders effects for visual regression. `package:libremon/testing.dart` helps tests play the game. |
+
+## What your game supplies
+
+These classes hold the rules and leave the content to your game.
+
+| Library | APIs | What the game supplies |
+| --- | --- | --- |
+| `field.dart` | `interactAt`, `traversal` | Actor lookup, obstacle exits, access checks and actions |
+| `field.dart` | `PassageTimeline`, `transferTo` | Door, stairs or warp, target cell, facing and event handlers |
+| `field.dart` | `RegionalAtlas`, `MapMarkers` | Landmark bounds, travel rules and saved marker flags |
+| `field.dart` | `moveBlock`, `conveyorPath`, `SwitchBoard` | Footprints, forced movement, door groups and switches |
+| `field.dart` | `HabitatLayout`, `ProximitySignal` | Placement rules, age bonuses, targets, sound and UI |
+| `actors.dart` | `Wanderers` | Movement policy, collision and sight checks |
+| `cinematics.dart` | `Choreography`, `StoryStage.choreograph` | Action durations, distances and synchronization barriers |
+| `resources.dart` | `ResourcePool` | Asset keys, batch decoding, ownership and eviction |
+| `inventory.dart` | `ItemUse`, `EquipmentSlot`, `restoreSpent`, `adjustTraining` | State accessors, effects, exceptions and stack accounting |
+| `activities.dart` | `ReflexWindow` | Delay, difficulty, empty casts and input clock |
+| `progression.dart` | `Distinction`, `Records` | Award conditions, saved counters and medal bits |
+| `battle.dart` | `ReactionEngine`, `BattleJournal`, `BattleSimulation` | Effects, commands, snapshots, copied states and scores |
+| `tools.dart` | `DebugCommand`, `DebugCommands` | Local commands, guards, error messages and host UI |

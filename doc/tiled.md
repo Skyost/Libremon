@@ -142,3 +142,24 @@ final materials = terrainProperties(field.width, field.height, (p) =>
       _ => SurfaceKind.earth,
     });
 ```
+
+## Preparing the next maps
+
+Use `TilePreloadPlan` with global map bounds, the camera view, a margin and a heading offset in pixels. `TiledCache.preloadView` pins overlapping maps and warms offscreen neighbours towards the direction of travel. Custom renderers can use `reserve` with a byte estimate and `missing` with their own ordered layers. This lets colour and normal maps follow the same policy as ground and foreground layers.
+
+List every way out of the map, not only the neighbours drawn across the edges: otherwise
+a crossing bakes the next map during a frame, which shows as a hitch, most of all when
+running. `MapLinks.neighbourBounds` gives every map joined by a seam, in cells, and
+`warps` takes doors and warps, each with the cell to step on and the part of the
+destination to prepare. Keep planning inside buildings too. `TilePreloadPlan.leadFor`
+turns a speed into a margin and a heading long enough to finish baking first:
+
+```dart
+final lead = TilePreloadPlan.leadFor(running ? 286 : 168); // map pixels per second
+final plan = TilePreloadPlan(here, [
+  for (final (map, cells) in links.neighbourBounds(here))
+    (map, Rect.fromLTWH(cells.left * 32.0, cells.top * 32.0, cells.width * 32.0, cells.height * 32.0)),
+], view: view, margin: max(256, lead * 1.5), heading: Offset(facing.x * lead, facing.y * lead), warps: [
+  for (final door in doors) (door.to, door.cellRect, door.arrivalRect),
+]);
+```

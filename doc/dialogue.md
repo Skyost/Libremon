@@ -1,5 +1,7 @@
 # Dialogue and events
 
+For cutscenes, see [Cutscenes and camera](cinematics.md).
+
 ## Text reveal
 
 `TextReveal` shows a message letter by letter, page by page. It pauses briefly after
@@ -41,44 +43,9 @@ DialogueScript<Item>([
 
 `splitQuestion` separates the last line of a text, to show it as a question with choices.
 
-## Sequences
+### Branching conversations
 
-`Sequence` chains beats. A beat is a function receiving `next`, called when it is done, so a
-beat may wait for an animation, a message or a choice.
-
-```dart
-final scene = Sequence();
-scene.play([
-  (next) => walk(keeper, to: door, then: next),
-  (next) => say('See you tomorrow!', then: next),
-  Sequence.parallel([
-    (next) => fadeOut(then: next),
-    (next) => playJingle(then: next),
-  ]),
-], then: endCutscene);
-```
-
-`cancel` stops a running sequence: late callbacks from it are ignored.
-
-## Staged walks
-
-`StageWalk` moves a character along straight segments during a cutscene. It is pure
-presentation: it never takes real steps, so it cannot start an encounter, open a door or move
-a follower. Commit the final cell yourself once the scene ends.
-
-```dart
-final scene = StageScene({
-  'keeper': StageWalk([keeper, const Cell(14, 4)], Facing.left, delay: .5, pace: .2),
-  'player': StageTurns(player, [Facing.up, Facing.right]),
-});
-
-// Each frame:
-if (scene.tick(dt)) onSceneEnd();
-final pose = scene.pose('keeper'); // from, to, facing, progress, alternate
-```
-
-`delay` waits before the first step, facing `before`. `behind(from)` gives the same walk one
-cell behind, for a companion. `StageTurns` turns in place without advancing walking frames.
+`DialogueScript.branch` builds a conversation from named nodes. Text and labels accept `{{key}}` substitutions. Each reply may have a condition, an action and a destination. Choices are checked again on selection. Old callbacks are ignored after a reply or cancellation.
 
 ## Event routing
 

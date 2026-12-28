@@ -34,6 +34,20 @@ procedural detail that must not change with the drawing order. `cellBounds`
 clips a region to the map, and `cellRegions` cuts a map into squares to process
 over several frames.
 
+## Finding a path
+
+`GridPathfinder` plans routes on a `FieldCollision`.
+
+- `path` returns the start and one cell per tick. A repeated cell means wait. `search`
+  accepts a goal predicate. Both obey the collision grid, ramps, ice and the optional
+  avoid set. Set `water: true` for water travel.
+- Use `plan(starts, goals)` for a group. Supply only external obstacles to
+  `FieldCollision`. Actors without a goal remain parked. Use `CellReservations.reserve`
+  to plan around a known route. A cell cannot have two visitors at the same tick
+  and actors cannot pass through one another by swapping edges.
+- Group planning retries different leaders within a bounded search. A null result
+  leaves the party untouched. A different beat order may make a crowded scene possible.
+
 ## Levels
 
 `FieldGrid` holds sparse elevation metadata: raised or lowered cells, one-way links such as
@@ -263,3 +277,40 @@ painter.paint(groundCanvas, [
 Paint them once into the cached ground texture. The `clip` keeps them off
 water and buildings, and `materials` records the surface for the lighting.
 Paths never change collision.
+
+## Interactions and transfers
+
+Resolve terrain first. If it does not handle the interaction, `interactAt` faces the
+actor or reads the sign, tries the story handler, then falls back to examination.
+Use `traversal` before committing to a crossing. It checks the exit, ability user,
+permission and unblocked path together. The game decides when to confirm.
+
+Advance `PassageTimeline.age` in seconds. Once `finished` becomes true, consume the
+pending transfer once. `transferTo` calls the host warp with the destination and
+orientation. An immediate event takes precedence. Otherwise an accepted `onEnter`
+suppresses `after`. An immediate or trailing event takes responsibility for saving.
+Set `deferSave` when a separate script will commit the transfer.
+
+## Blocks, conveyors and switches
+
+`moveBlock` checks every newly covered cell on the way to a destination.
+Commit the returned box only on success. `conveyorPath` detects loops even
+when a belt changes direction. `SwitchBoard.reset` leaves unrelated flags
+untouched. Give independent boards distinct keys.
+
+## Moving platforms
+
+`RailNetwork` indexes both directions of each authored route. Supply the currently parked stops and a switch resolver to `board`. Returning null disconnects a switch. The resulting route stays fixed during travel. Use `PlatformRide.platform(t)` for the moving surface and `at(t)` for its passenger. Only the passenger walks the optional `boardFrom` and `exitAt` steps. Commit the final positions after playback. `RailNetwork.next` selects a segment by heading for manually steered platforms.
+
+## Placing objects in a habitat
+
+`HabitatLayout.place` rechecks the full footprint after a menu closes.
+`influence` computes category bonuses at the current age. `plan` estimates
+the earliest age at which the required counts fit the capacity, assuming
+positive contributions. Check the actual geometry separately.
+
+## Proximity signals
+
+`ProximitySignal.nearestOffset` filters a square search area by eligibility
+and minimizes Manhattan distance. Ties retain input order. The offset,
+direction and strength can drive both a HUD and a sound via `tone`.

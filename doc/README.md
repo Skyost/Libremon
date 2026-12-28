@@ -6,18 +6,20 @@ New here? [Build a small scene step by step](getting_started.md), then pick the 
 
 | Guide | Contents |
 | --- | --- |
-| [Field](field.md) | Maps, collisions, ice, water, levels, doors, seams between maps |
+| [Field](field.md) | Maps, collisions, paths, ice, water, levels, doors, platforms, seams between maps |
 | [Tiled maps](tiled.md) | Loading and drawing maps made with the Tiled editor |
 | [Actors](actors.md) | Walk cycles, wandering characters, line of sight, followers, emotes |
-| [Dialogue and events](dialogue.md) | Text, scripts, translations, cutscenes, event rules |
+| [Dialogue and events](dialogue.md) | Text, scripts, choices, translations, event rules |
+| [Cutscenes and camera](cinematics.md) | Sequences, staged walks, choreography, camera moves |
 
 ## Add the game
 
 | Guide | Contents |
 | --- | --- |
-| [Battles](battles.md) | Turn order, type chart, reactions, computer opponents, replays |
-| [Adventure systems](adventure.md) | Encounters, party, evolutions, quests, shops, cameras and staged scenes |
-| [Game state](game_state.md) | Time, settings, saves, inventory, progression, input |
+| [Battles](battles.md) | Turn order, type chart, reactions, statuses, computer opponents, replays |
+| [Creatures and party](creatures.md) | Encounters, experience, evolution, team and reserve |
+| [Items, shops and quests](economy.md) | Inventory, item effects, prices, quests, awards |
+| [Game state](game_state.md) | Time, calendar, settings, saves, input, activities |
 | [Campaigns](campaigns.md) | JSON catalogues, simulated journeys and balance reports |
 
 ## Make it look and sound right
@@ -33,11 +35,10 @@ New here? [Build a small scene step by step](getting_started.md), then pick the 
 
 | Guide | Contents |
 | --- | --- |
-| [API overview](api.md) | The main classes of every module |
-| [Tools](tools.md) | Map audit, debug inspector, shader and frame probes, test helpers, benchmark |
+| [API overview](api.md) | Imports and main classes of every module |
+| [Loading and caches](resources.md) | Loading assets ahead of time and limiting memory |
+| [Tools](tools.md) | Map audit, debug inspector and commands, shader and frame probes, test helpers, benchmark |
 | [Offline review atlas](review_atlas.md) | Comparing maps and seams between two builds |
-| [Field interactions and simulation](fieldkit.md) | Terrain, transfers, caches, puzzles, items, debug commands |
-| [Routes, activities and checkpoints](junction.md) | Vehicles, sessions, calendars, menus, music cues, turn effects |
 
 ## Conventions
 

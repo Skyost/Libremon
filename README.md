@@ -60,10 +60,11 @@ Next, [build the example step by step](doc/getting_started.md).
 | --- | --- |
 | Maps, collisions, ice, water and doors | [Field](doc/field.md) and [Tiled maps](doc/tiled.md) |
 | Characters that walk, wander and follow | [Actors](doc/actors.md) |
-| Dialogue, story events and cutscenes | [Dialogue and events](doc/dialogue.md) |
+| Dialogue, story events and cutscenes | [Dialogue and events](doc/dialogue.md) and [Cutscenes and camera](doc/cinematics.md) |
 | Turn-based battles | [Battles](doc/battles.md) |
-| Encounters, parties, evolutions, quests and shops | [Adventure systems](doc/adventure.md) |
-| Saves, settings, time and inventory | [Game state](doc/game_state.md) |
+| Encounters, parties and evolutions | [Creatures and party](doc/creatures.md) |
+| Inventory, shops and quests | [Items, shops and quests](doc/economy.md) |
+| Saves, settings, time and input | [Game state](doc/game_state.md) |
 | Day and night, water, weather and shaders | [Rendering](doc/rendering.md) and [Effects](doc/effects.md) |
 | Menus, gauges, music and sound | [Interface](doc/ui.md) and [Audio](doc/audio.md) |
 

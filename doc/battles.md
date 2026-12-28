@@ -77,6 +77,12 @@ for (final entry in incoming.entries) {
 Validate all roster indices in one call before changing a slot. Active, unavailable and
 duplicate members cause validation to fail. Run entry effects after the entire batch.
 
+### Choosing targets
+
+Use `battleTargets` with the active arena, a side function and an eligibility
+predicate. `TargetGroup.teammates` excludes the source, while `allies` includes it.
+Supply a count and RNG for a sample without replacement.
+
 ## Resolving an attack
 
 `battleTargets` selects a group. For one target, `resolveTarget` tries an eligible
@@ -157,6 +163,20 @@ BattleJournal.replay(
 
 A divergence throws `JournalDivergence` with the row index and a path such as `row.after`.
 Use it in tests to make sure a balance change only alters the battles it should.
+
+### Resuming from a journal
+
+`reactWhen` checks a
+queued effect at execution time. A skipped effect uses no event ID.
+Use `causalRandom` with `cause: () => engine.current?.id` to attribute
+draws to their events. If the game records the command inside its executor,
+pass `executeRecordsCommand: true` during replay. The executor must advance
+the journal on each invocation.
+
+After a complete replay call `resumeRecording` on the new journal, then bind
+a new random source for the continuation. Keep the original journal and
+its random source untouched. Replaying a
+prefix trades speed for a check of every transition on long histories.
 
 ## Battle films
 
@@ -246,6 +266,35 @@ including draws for singleton groups. `chooseReserve` compares prospective repla
 by specialty, falling back to general strength if no candidate qualifies. Evaluate
 each candidate against an isolated view of the field.
 
+## Simulating turns
+
+`BattleSimulation.rank` resolves every candidate on independent copies with
+matching trial seeds. Supply a deep copy for mutable state, including `effects.copy()`.
+For multiple turns, provide `nextAction` and `finished`. Higher evaluation scores win.
+The [executable example](../tool/simulate.dart) uses immutable records and its own
+turn formula. From the package root, run either mode below.
+
+```sh
+dart tool/simulate.dart 10000
+dart compile exe tool/simulate.dart -o build/simulate
+build/simulate 10000
+```
+
+### Checkpoints
+
+```dart
+final search = BattleSimulation<List<int>, int>(
+  copy: List.of,
+  resolve: (s, action, rng) => s..add(action + rng.nextInt(4)),
+  evaluate: (s) => s.last.toDouble(),
+);
+final point = search.checkpoint([2, 4]);
+final scores = await search.rankFrom(point, [1, 3], trials: 8, seed: 7);
+final branch = await point.restore();
+```
+
+Take checkpoints between commands. Supply a deep copier that preserves internal aliases. `SimulationCheckpoint.capture` also accepts an asynchronous copier. Every trial starts from the same private state and each candidate gets the same sequence of trial seeds. A checkpoint lives in memory. Keep the verified journal for durable replays. `BattleJournal.packHistory` freezes a completed recording prefix in a string so VM copies can share its bytes. Reading or exporting the journal reconstructs those rows.
+
 ## Turn order
 
 `turnOrder(actions, priority: ..., speed: ..., random: ...)` sorts actions by priority, then
@@ -264,6 +313,15 @@ for each actor before moving on. Supply the game's event dispatcher to wrap each
 step. Keep separate `TurnEffects` timers on the field, sides, slots and individual
 combatants. Advance them in their own phase so a pending heal stays on a slot
 while an outgoing combatant takes its personal effects away.
+
+## Statuses and lasting effects
+
+Keep a `BattleEffects` instance per actor, side or field. Use `shift` for base stages,
+`apply` for a temporary modifier or status, and `value` when resolving a stat.
+A shared channel makes statuses mutually exclusive. Calling `tick` returns expired
+IDs. The game decides when to tick, what an ailment does and which messages to show.
+
+Own `TurnEffects` on the entity that should keep the timer. A field slot retains a delayed effect across a switch. Use `advance` once per key for phase-specific dispatch, or `endTurn` once for a whole collection. `BattleEffects.endTurn` separates due triggers from expired modifiers. Dispatch effects after ticking so newly scheduled actions start on the next turn.
 
 ## Type chart
 

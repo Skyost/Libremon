@@ -73,3 +73,7 @@ final sounds = SoundChannels<Layer>(
 sounds.play(Sfx.bump.index, Layer.field);
 sounds.enabled = settings.soundEffects;
 ```
+
+## Layered scores
+
+`AdaptiveScore.grid` projects tempo changes onto the intro and repeating section separately. Feed `markers` to the audio backend in PCM frames. Mix the layers at the same sample cursor, splitting buffers at the loop boundary. The backend chooses the gain ramps and applies pending level changes at a marker. `strike` adds a mono PCM16 little-endian voice to a layer without spilling across the loop point.

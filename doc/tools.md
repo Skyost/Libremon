@@ -39,6 +39,29 @@ Errors break the game. Other issues deserve a look. `landing` overrides `default
 when your doors place the player differently, and `canStop` tells where the player can stop
 after the audit.
 
+### Puzzles that change the map
+
+Use `MapAudit.reachable` for fixed collision. For moving obstacles, `MapAudit.solve` searches states in order of action count. Include everything that changes future moves in an immutable value with structural equality. One example is a player who must first walk left to open the exit on the right.
+
+```dart
+(int, bool)? step((int, bool) state, int action) {
+  final x = state.$1 + action;
+  if (x < 0 || x > 2 || x == 2 && !state.$2) return null;
+  return (x, state.$2 || x == 0);
+}
+
+final route = MapAudit.solve<(int, bool), int>(
+  [(1, false)],
+  goal: (s) => s.$1 == 2,
+  actions: (_) => [-1, 1],
+  move: step,
+  limit: 32,
+);
+assert(route != null && route.verify(step));
+```
+
+A route includes the starting state, all actions and each resulting state. A null result means the search exhausted the reachable states. Exceeding `limit` throws `StateError` and leaves the question open. Feed the same transition rules to the player and the audit. For crates, include the full arrangement and any persistent switch positions.
+
 ## Debug inspector
 
 `FieldInspector` is an overlay for debugging maps. F1 shows collision, F2 levels and links,
@@ -59,6 +82,13 @@ inspector.draw(canvas, collision, origin: mapOriginOnScreen, cellSize: tile * zo
 ```
 
 `inspect(point)` lists what is drawn under a point, topmost first, for a hover tooltip.
+
+## Debug commands
+
+`DebugCommands` exposes only registered handlers. `DebugCommand.syntax`
+validates argument count. Check ranges and permissions before changing state.
+Use `blocked` to recheck availability on every command and `?` for help.
+The host owns pause, focus, release-build gating and save policy.
 
 ## Offline map review
 
