@@ -1,0 +1,10 @@
+.dart_tool/
+build/
+pubspec.lock
+.flutter-plugins-dependencies
+.idea/
+*.iml
+coverage/
+
+# Offline review atlas
+/tool/atlas/__pycache__/

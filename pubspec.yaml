@@ -1,0 +1,37 @@
+name: libremon
+description: Building blocks for grid-based RPGs and creature-collecting games made with Flutter.
+version: 0.1.0
+repository: https://github.com/Skyost/Libremon
+issue_tracker: https://github.com/Skyost/Libremon/issues
+
+environment:
+  sdk: ^3.10.0
+  flutter: ">=3.38.0"
+
+dependencies:
+  collection: ^1.19.1
+  flutter:
+    sdk: flutter
+  tiled: ^0.12.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  shaders:
+    - shaders/atmosphere/precipitation.frag
+    - shaders/atmosphere/smoke.frag
+    - shaders/battle/dissolve.frag
+    - shaders/battle/energy.frag
+    - shaders/battle/transition.frag
+    - shaders/environment/cascade.frag
+    - shaders/environment/glass.frag
+    - shaders/environment/grass.frag
+    - shaders/environment/ice.frag
+    - shaders/environment/reflections.frag
+    - shaders/environment/vegetation.frag
+    - shaders/environment/water.frag
+    - shaders/post_processing/bloom.frag
+    - shaders/post_processing/lighting.frag

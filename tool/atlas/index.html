@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101f2a">
+  <title>Atlas</title>
+  <link rel="stylesheet" href="atlas.css">
+</head>
+<body>
+<header>
+  <button id="brand" title="Afficher le monde">
+    <svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="15"/><path d="M21 0v7m0 28v7M0 21h7m28 0h7"/><path fill="currentColor" d="m29 8-5 16-11 10 5-16Z"/><circle fill="#142934" cx="21" cy="21" r="2"/></svg>
+    <span>Atlas<small id="project"></small></span>
+  </button>
+  <div id="finder">
+    <span data-icon="search"></span>
+    <input id="query" type="search" autocapitalize="off" autocomplete="off" placeholder="Rechercher un lieu ou des coordonnées" aria-label="Rechercher un lieu ou des coordonnées" aria-controls="results">
+    <kbd>/</kbd>
+    <section id="results" class="panel" hidden></section>
+  </div>
+  <div id="tools">
+    <button id="time" title="Jour ou nuit (N)" aria-label="Jour ou nuit" aria-pressed="false"><span data-icon="sun"></span><b></b></button>
+    <button id="split" title="Comparer deux vues" aria-label="Comparer deux vues" aria-pressed="false"><span data-icon="split"></span><b>Comparer</b></button>
+    <button id="audit" title="Diagnostic du terrain (D)" aria-label="Diagnostic du terrain" hidden><span data-icon="review"></span><b>Diagnostic</b></button>
+    <button id="pins" title="Mes repères" aria-label="Mes repères"><span data-icon="pin"></span><b>Repères</b><em id="count">0</em></button>
+    <button id="help" title="Guide et raccourcis" aria-label="Guide et raccourcis"><span data-icon="help"></span></button>
+  </div>
+</header>
+<main>
+  <canvas id="chart" tabindex="0" aria-label="Carte interactive. Utilisez les flèches pour vous déplacer et les touches plus et moins pour zoomer."></canvas>
+  <nav class="bar" id="regions" aria-label="Cadrage">
+    <button id="back" title="Revenir à la vue précédente" aria-label="Vue précédente" hidden><span data-icon="back"></span></button>
+    <button id="all" title="Vue générale (0)" aria-label="Vue générale"><span data-icon="world"></span><b>Monde</b></button>
+  </nav>
+  <div id="compare" class="bar" hidden>
+    <select id="mode" aria-label="Vues comparées"><option value="versions">Avant / Après</option><option value="lights">Jour / Nuit</option></select>
+    <button id="changes" title="Parcourir les cartes modifiées"></button>
+    <button id="stop" aria-label="Terminer la comparaison"><span data-icon="close"></span></button>
+  </div>
+  <div id="divider" hidden>
+    <button id="handle" aria-label="Déplacer la séparation" title="Faire glisser ou utiliser les flèches"><span data-icon="split"></span></button>
+    <span id="before"></span><span id="after"></span>
+  </div>
+  <nav id="layers" class="bar" aria-label="Calques">
+    <button data-layer="labels" aria-pressed="true" title="Noms des lieux (L)"><span data-icon="tag"></span><b>Noms</b></button>
+    <button data-layer="edges" aria-pressed="false" title="Frontières et passages (R)"><span data-icon="seams"></span><b>Raccords</b></button>
+    <button data-layer="doors" aria-pressed="false" title="Entrées et sorties (P)"><span data-icon="door"></span><b>Accès</b></button>
+    <button data-layer="solid" aria-pressed="false" title="Obstacles et eau (C)"><span data-icon="block"></span><b>Collisions</b></button>
+    <button data-layer="grid" aria-pressed="false" title="Grille des cases (G)"><span data-icon="grid"></span><b>Grille</b></button>
+  </nav>
+  <div id="legend" class="bar" hidden></div>
+  <div id="edgeTools" class="bar" hidden>
+    <button id="openEdge">Caméra du jeu</button>
+    <button id="leaveEdge" aria-label="Masquer ce passage"><span data-icon="close"></span></button>
+  </div>
+  <nav id="zooms" class="bar" aria-label="Zoom">
+    <button id="plus" title="Agrandir (+)" aria-label="Agrandir"><span data-icon="plus"></span></button>
+    <button id="native" title="Taille réelle (1)"><small>1:1</small></button>
+    <button id="minus" title="Réduire (−)" aria-label="Réduire"><span data-icon="minus"></span></button>
+  </nav>
+  <div id="mini" hidden><canvas width="380" height="154" aria-label="Aperçu général"></canvas></div>
+  <aside id="panel" class="panel" hidden>
+    <button id="close" aria-label="Fermer"><span data-icon="close"></span></button>
+    <div id="contents"></div>
+  </aside>
+  <div id="notice" role="status" hidden></div>
+</main>
+<footer>
+  <div id="status"></div><span id="measure"></span>
+  <button id="share" title="Copier le lien vers le centre de la vue"><span data-icon="link"></span><b>Copier la vue</b></button>
+</footer>
+<dialog id="camera">
+  <div class="actions">
+    <span id="edgeNo" class="overline"></span>
+    <button id="edgePrev" aria-label="Raccord précédent">←</button>
+    <button id="edgeNext" aria-label="Raccord suivant">→</button>
+    <button id="edgeTime"></button>
+    <button id="dismiss" aria-label="Retour au plan"><span data-icon="close"></span></button>
+  </div>
+  <div id="switchView" class="actions">
+    <button id="fromA"></button>
+    <button id="fromB"></button>
+  </div>
+  <div id="frame">
+    <img id="shot" alt="Passage rendu dans une seule vue du moteur du jeu">
+    <canvas id="marks" aria-hidden="true" hidden></canvas>
+  </div>
+  <div class="actions" id="difference" hidden>
+    <button id="highlight" aria-pressed="false">Surligner les écarts</button>
+    <span id="score" role="status"></span>
+  </div>
+  <p>Les deux prises visent le même point. Changez de côté pour vérifier la continuité des arbres, des ombres et du sol.</p>
+</dialog>
+<input id="import" type="file" accept=".json,application/json" hidden>
+<script src="atlas.js"></script>
+<script src="atlas-ui.js"></script>
+</body>
+</html>

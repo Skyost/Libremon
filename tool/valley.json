@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "skills": [
+    {
+      "id": "gust",
+      "power": 22
+    },
+    {
+      "id": "zap",
+      "power": 29
+    },
+    {
+      "id": "pounce",
+      "power": 20
+    }
+  ],
+  "items": [
+    {
+      "id": "pass",
+      "price": 0
+    },
+    {
+      "id": "potion",
+      "price": 8
+    }
+  ],
+  "species": [
+    {
+      "id": "bud",
+      "health": 54,
+      "skills": [
+        "gust"
+      ],
+      "evolutions": [
+        {
+          "to": "bloom",
+          "level": 6,
+          "item": "potion"
+        }
+      ]
+    },
+    {
+      "id": "bloom",
+      "health": 64,
+      "skills": [
+        "gust",
+        "zap"
+      ]
+    },
+    {
+      "id": "cub",
+      "health": 50,
+      "skills": [
+        "pounce"
+      ]
+    }
+  ],
+  "sites": [
+    {
+      "id": "camp",
+      "exits": [
+        "orchard"
+      ],
+      "reward": 10,
+      "grants": [
+        "pass"
+      ]
+    },
+    {
+      "id": "orchard",
+      "requires": [
+        "pass"
+      ],
+      "exits": [
+        "pass"
+      ],
+      "purchase": "potion",
+      "encounters": [
+        {
+          "species": "cub",
+          "weight": 3,
+          "min": 4,
+          "max": 6
+        },
+        {
+          "species": "bud",
+          "weight": 1,
+          "min": 5,
+          "start": 6,
+          "end": 18
+        }
+      ]
+    },
+    {
+      "id": "pass",
+      "reward": 16,
+      "encounters": [
+        {
+          "species": "bloom",
+          "weight": 1,
+          "min": 5,
+          "max": 9
+        }
+      ]
+    }
+  ],
+  "scenario": {
+    "path": [
+      "camp",
+      "orchard",
+      "pass"
+    ],
+    "starter": "bud",
+    "level": 5,
+    "hour": 11
+  }
+}
