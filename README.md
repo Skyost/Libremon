@@ -70,10 +70,6 @@ Next, [build the example step by step](doc/getting_started.md).
 
 The [documentation](doc/README.md) lists every guide, and the [API overview](doc/api.md) every main class.
 
-## Status
-
-The API is young and will change before 1.0. Pin a commit if you depend on it.
-
 ## License
 
 libremon is released under the [GNU General Public License v3.0](LICENSE). If you distribute a game
